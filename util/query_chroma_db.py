@@ -52,7 +52,7 @@ def query_data(query_text):
     # from 20 rows and picked the top 5 for GenAI   
     reranked_results = sorted(zip(docs, scores), key=lambda x: x[1], reverse=True)
     for i, (doc, score) in enumerate(reranked_results[:5]):
-        print(f"**** Reranked {i+1}**** {doc} (Score: {score:.4f})")
+        print(f"[Reranked {i+1}] {doc} (Score: {score:.4f})")
 
     return reranked_results[:5]
 

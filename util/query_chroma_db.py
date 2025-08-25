@@ -49,11 +49,13 @@ def query_data(query_text):
         scores = torch.sigmoid(scores)  # Convert to probabilities
 
 
+    # from 20 rows and picked the top 5 for GenAI   
     reranked_results = sorted(zip(docs, scores), key=lambda x: x[1], reverse=True)
-    for i, (doc, score) in enumerate(reranked_results):
-        print(f"Reranked {i+1}: {doc} (Score: {score:.4f})")
+    for i, (doc, score) in enumerate(reranked_results[:5]):
+        print(f"**** Reranked {i+1}**** {doc} (Score: {score:.4f})")
 
+    return reranked_results[:5]
 
 if __name__ == "__main__":
-    query_text = "前端技术的发展趋势是什么" 
+    query_text = "大数据的未来发展趋势" 
     query_data(query_text)

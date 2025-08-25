@@ -1,3 +1,4 @@
 chromadb
 sentence-transformers
-
+mysql-connector-python
+streamlit

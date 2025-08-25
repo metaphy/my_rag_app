@@ -1,0 +1,14 @@
+/bin
+/lib
+.DS_Store
+/python
+/bge-small-zh-v1.5
+/bge-reranker-base
+/data
+/etc
+/share
+
+*chroma_db
+*.pyc
+*.pyo
+*.png

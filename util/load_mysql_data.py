@@ -20,8 +20,8 @@ def query_data():
         if not results:
             print("No data found in t_weekly table.")
             return
-        else:
-            print("Query Success - Count:", results[0]['ct'])
+        else: 
+            print(f"Query data count: {len(results)}")
 
         return results    
     except mysql.connector.Error as err:

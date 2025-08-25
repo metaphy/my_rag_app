@@ -17,17 +17,21 @@ text_splitter = RecursiveCharacterTextSplitter(
         length_function=len,
     )
 
-def remove_collection(): 
-    client.delete_collection(name=COLLECTION_NAME)
+def remove_collection():
+    collections = client.list_collections()
 
+    for collection in collections:
+        print(f"Existing collection name: {collection.name}")
+        if collection.name == COLLECTION_NAME:
+            client.delete_collection(COLLECTION_NAME)
+            break
 
+# Run only once that would be fine
 def save_data():
     results = query_data()
     if not results:
         print("No data found.")
-        return
-    else :
-        print(f"Data count: {len(results)}")
+        return 
         
     remove_collection() # remove existing collections
     collection = client.get_or_create_collection(name=COLLECTION_NAME)
@@ -55,7 +59,7 @@ def save_data():
 
         i += 1
         if i % 1000 == 0:
-            print(f'Saving date {i} ...')
+            print(f'Saving data {i} ...')
             collection.add(
                 documents=documents,
                 embeddings=embeddings,
@@ -73,3 +77,7 @@ def save_data():
         )
 
     print("数据已成功保存到Chroma DB!") 
+
+
+# if __name__ == "__main__":
+#     save_data()

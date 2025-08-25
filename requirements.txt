@@ -3,3 +3,4 @@ sentence-transformers
 mysql-connector-python
 streamlit
 langchain
+google-generativeai

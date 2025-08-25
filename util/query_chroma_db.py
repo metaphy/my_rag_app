@@ -26,35 +26,36 @@ def query_data(query_text):
         n_results=20
     )
     
-    print("查询:", query_text) 
-    for i, doc in enumerate(results['documents'][0]):
-        print(f"{i+1}: {doc} (ID: {results['ids'][0][i]})")
+    # print("查询:", query_text) 
+    # for i, doc in enumerate(results['documents'][0]):
+    #     print(f"{i+1}: {doc} (ID: {results['ids'][0][i]})")
+
+    return results['documents'][0][:5]
+
+    # pairs = []
+    # docs = results['documents'][0]
+    # for doc in docs:
+    #     pairs.append([query_text, doc])
+
+    # # Rerank using bge-reranker
+    # with torch.no_grad():
+    #     inputs = reranker_tokenizer(
+    #         pairs,
+    #         padding=True,
+    #         truncation=True,
+    #         return_tensors='pt',
+    #         max_length=512
+    #     )
+    #     scores = reranker_model(**inputs).logits.squeeze()
+    #     scores = torch.sigmoid(scores)  # Convert to probabilities
 
 
-    pairs = []
-    docs = results['documents'][0]
-    for doc in docs:
-        pairs.append([query_text, doc])
+    # # from 20 rows and picked the top 5 for GenAI   
+    # reranked_results = sorted(zip(docs, scores), key=lambda x: x[1], reverse=True)
+    # # for i, (doc, score) in enumerate(reranked_results[:5]):
+    # #     print(f"[Reranked {i+1}] {doc} (Score: {score:.4f})")
 
-    # Rerank using bge-reranker
-    with torch.no_grad():
-        inputs = reranker_tokenizer(
-            pairs,
-            padding=True,
-            truncation=True,
-            return_tensors='pt',
-            max_length=512
-        )
-        scores = reranker_model(**inputs).logits.squeeze()
-        scores = torch.sigmoid(scores)  # Convert to probabilities
-
-
-    # from 20 rows and picked the top 5 for GenAI   
-    reranked_results = sorted(zip(docs, scores), key=lambda x: x[1], reverse=True)
-    for i, (doc, score) in enumerate(reranked_results[:5]):
-        print(f"[Reranked {i+1}] {doc} (Score: {score:.4f})")
-
-    return reranked_results[:5]
+    # return reranked_results[:5]
 
 if __name__ == "__main__":
     query_text = "大数据的未来发展趋势" 

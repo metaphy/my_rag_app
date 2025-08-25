@@ -38,6 +38,7 @@ collection.add(
     embeddings=embeddings,
     ids=document_ids
 )
+print("数据已成功保存到Chroma DB!")
 
 # 示例查询
 query_text = "什么是神经网络?"
@@ -46,13 +47,9 @@ query_embedding = model.encode([query_text]).tolist()
 # 在集合中搜索相似文档
 results = collection.query(
     query_embeddings=query_embedding,
-    n_results=3
+    n_results=2
 )
-
-print("查询:", query_text)
-print("最相关的文档:")
+ 
+print("查询:", query_text) 
 for i, doc in enumerate(results['documents'][0]):
-    print(f"{i+1}. {doc}")
-
-
-print("数据已成功保存到Chroma DB!")
+    print(f"{i+1}: {doc} (ID: {results['ids'][0][i]})")

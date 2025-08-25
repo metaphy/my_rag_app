@@ -33,7 +33,7 @@ def save_data():
         print("No data found.")
         return 
         
-    remove_collection() # remove existing collections
+    remove_collection() # remove existing collection which has the same name
     collection = client.get_or_create_collection(name=COLLECTION_NAME)
 
     documents = []
@@ -78,6 +78,5 @@ def save_data():
 
     print("数据已成功保存到Chroma DB!") 
 
-
-# if __name__ == "__main__":
-#     save_data()
+if __name__ == "__main__":
+    save_data()

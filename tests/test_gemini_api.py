@@ -26,7 +26,7 @@ model = genai.GenerativeModel(
 )
 
 # Your prompt to the model
-prompt = "In one paragraph, explain the theory of relativity in simple terms."
+prompt = "使用3到5句话，解释为什么圆周率是个无限不循环小数。"
 
 print(f"Sending prompt: '{prompt}'\n")
 
